@@ -12,4 +12,7 @@ alias n="nvim"
 alias mv="mv -i"
 alias rm="rm -Iv"
 alias sudo="sudo -E"
+
+export EDITOR='nvim'
 PS1='[\u@\h \W]\$ '
+export PATH="$HOME/.local/bin:$PATH"
