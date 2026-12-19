@@ -1,11 +1,9 @@
 // -*- mode: jsonc -*-
 {
-    "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 24, // Waybar height (to be removed for auto height)
-    // "width": 1280, // Waybar width
-    "spacing": 0, // Gaps between modules (4px)
-    // Choose the order of the modules
+    "layer": "top", 
+    "height": 24,
+    "spacing": 0,
+
     "modules-left": [
         "hyprland/workspaces",
 	"hyprland/window"
@@ -13,56 +11,27 @@
 
     "modules-right": [
         "network",
-        "keyboard-state",
 	"pulseaudio",
         "battery",
 	"power-profiles-daemon",
-        "clock",
+        "clock"
     ],
 
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
-    },
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 10,
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
-    },
     "clock": {
 	"format": "{:%a %b %d %I:%M%p}",
    	"tooltip": false
     },
 
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
     "battery": {
         "states": {
             // "good": 95,
-            "warning": 15,
+            "warning": 10,
             "critical": 5
         },
-        "format": "{capacity}%",
-        "format-full": "{capacity}%",
-        "format-charging": "+{capacity}%",
-        "format-plugged": "{capacity}%",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
+        "format": "{capacity}",
+        "format-charging": "{capacity}C"
     },
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
+
     "power-profiles-daemon": {
       "format": "{icon}",
       "tooltip": true,
@@ -74,53 +43,28 @@
         "power-saver": "0"
       }
     },
+
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%)",
         "format-ethernet": "{ipaddr}/{cidr} ",
         "tooltip": false,
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "DISCONNECTED ",
+	"format-disabled": "AIRPLANE ",
 	"on-click": "ghostty --class=com.felix.nmtui -e nmtui"
-
     },
+
     "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} ",
-        "format-bluetooth": "{volume}% {icon} ",
+        "format": "{volume}{icon}",
+        "format-bluetooth": "{volume}{icon}",
         "format-bluetooth-muted": "MUTED",
         "format-muted": "MUTED",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "default": ["", "", ""]
+            "headphone": "H",
+            "default": ["S"]
         },
         "on-click": "pavucontrol"
-    },
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-    },
-    "custom/power": {
-        "format" : "⏻ ",
-		"tooltip": false,
-		"menu": "on-click",
-		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-		"menu-actions": {
-			"shutdown": "shutdown",
-			"reboot": "reboot",
-			"suspend": "systemctl suspend",
-			"hibernate": "systemctl hibernate"
-		}
     },
 
     "hyprland/window": {
@@ -129,8 +73,7 @@
 
     "hyprland/workspaces": {
         "format": "{id}",
-        "persistent-workspaces": { "*": 6 },
+        "persistent-workspaces": { "*": 7 },
 	"tooltip": false
-    },
-
+    }
 }
